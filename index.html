@@ -171,7 +171,7 @@ footer strong{color:rgba(255,255,255,0.7)}
     <div class="feat"><div class="feat-icon">&#x1F373;</div><h4 id="f6t">Cucina abitabile con balcone</h4><p id="f6d">Cucina completa con forno, frigo, tavolo, sedie e servizio di piatti e accessori</p></div>
     <div class="feat"><div class="feat-icon">🪟</div><h4 id="f7t">Infissi doppio vetro</h4><p id="f7d">Serramenti moderni per isolamento termico e acustico</p></div>
     <div class="feat"><div class="feat-icon">&#x1F6B2;</div><h4 id="f8t">Posteggio bici</h4><p id="f8d">Cortile interno per il parcheggio biciclette</p></div>
-    <div class="feat"><div class="feat-icon">&#x1F511;</div><h4 id="f9t">Chiave personale</h4><p id="f9d">Ogni camera ha la propria chiave per la massima privacy</p></div>
+    <div class="feat"><div class="feat-icon">&#x1F9F9;</div><h4 id="f9t">2 pulizie al mese incluse</h4><p id="f9d">Due pulizie al mese incluse nel canone</p></div>
     <div class="feat"><div class="feat-icon">🛏️</div><h4 id="f10t">Biancheria inclusa</h4><p id="f10d">Doppio set di asciugamani incluso per ogni camera</p></div>
   </div>
 </div>
@@ -224,7 +224,7 @@ footer strong{color:rgba(255,255,255,0.7)}
     <button class="close-x" id="close-cand">&#215;</button>
     <h3>Candidatura &mdash; <span id="cand-room"></span></h3>
     <div class="modal-sub">Compila il form &mdash; riceverai risposta entro 24 ore.</div>
-    <div class="info-box">Deposito: <strong>1 mensilit&agrave;</strong>. Canone all-inclusive: luce, gas, acqua, internet, riscaldamento, condominio, TARI.</div>
+    <div class="info-box">Deposito: <strong>1 mensilit&agrave;</strong>. Canone all-inclusive: luce, gas, acqua, internet, riscaldamento, condominio, TARI e <strong>2 pulizie al mese</strong>.</div>
     <div class="sec-title">Dati personali</div>
     <div class="frow">
       <div class="fgroup"><label>Nome *</label><input type="text" id="f-nome" placeholder="Nome"></div>
@@ -796,15 +796,16 @@ function switchLang() {
   document.getElementById('lbl-cam').textContent = it ? 'Disponibilita camere' : 'Room availability';
   document.getElementById('h-cam').textContent = it ? 'Scegli la tua camera' : 'Choose your room';
   document.getElementById('sub-cam').textContent = it ? 'Canone a partire da €650/mese più spese, tutto incluso, per contratti inferiori a 12 mesi. Compila il form o chiama il +39 331 566 8588.' : 'Rent from €650/month plus bills, all inclusive, for contracts under 12 months. Fill the form or call +39 331 566 8588.';
-  var fTIT = ['Arredi nuovi 2026','2 bagni ristrutturati','Lavatrice','Internet veloce','Cucina abitabile con balcone','Infissi doppio vetro','Posteggio bici','Chiave personale','Biancheria inclusa'];
-  var fTEN = ['New furniture 2026','2 renovated bathrooms','Washing machine','Fast internet','Eat-in kitchen with balcony','Double-glazed windows','Bike parking','Personal key','Linen included'];
-  var fDIT = ['Ogni camera arredata con cura e dotata di biancheria completa','Due bagni completi con box doccia, WC, bidet e lavabo','Lavatrice condivisa in cucina','Connessione internet inclusa nel canone','Cucina completa con forno, frigo, tavolo, sedie e servizio completo','Serramenti moderni per isolamento termico e acustico','Cortile interno per il parcheggio biciclette','Ogni camera ha la propria chiave per la massima privacy','Biancheria e asciugamani inclusi per ogni camera'];
-  var fDEN = ['Each room carefully furnished and equipped with full linen','Two fully renovated bathrooms with shower box','Shared washing machine in kitchen','Internet included in rent','Full kitchen with balcony, oven, fridge, table, chairs and accessories','Modern frames for thermal and acoustic insulation','Building courtyard for bicycle parking','Each room has its own key for maximum privacy','Linen and towels included per room'];
-  for (var i = 1; i <= 9; i++) {
-    var h = document.getElementById('f'+i+'t');
-    var p = document.getElementById('f'+i+'d');
-    if (h) h.textContent = it ? fTIT[i-1] : fTEN[i-1];
-    if (p) p.textContent = it ? fDIT[i-1] : fDEN[i-1];
+  var fTIT = ['Arredi nuovi 2026','2 bagni ristrutturati','Lavatrice','Internet veloce','Cucina abitabile con balcone','Infissi doppio vetro','Posteggio bici','2 pulizie al mese incluse','Biancheria inclusa'];
+  var fTEN = ['New furniture 2026','2 renovated bathrooms','Washing machine','Fast internet','Eat-in kitchen with balcony','Double-glazed windows','Bike parking','2 cleanings per month included','Linen included'];
+  var fDIT = ['Ogni camera arredata con cura e dotata di biancheria completa','Due bagni completi con box doccia, WC, bidet e lavabo','Lavatrice condivisa in cucina','Connessione internet inclusa nel canone','Cucina completa con forno, frigo, tavolo, sedie e servizio completo','Serramenti moderni per isolamento termico e acustico','Cortile interno per il parcheggio biciclette','Due pulizie al mese incluse nel canone','Biancheria e asciugamani inclusi per ogni camera'];
+  var fDEN = ['Each room carefully furnished and equipped with full linen','Two fully renovated bathrooms with shower box','Shared washing machine in kitchen','Internet included in rent','Full kitchen with balcony, oven, fridge, table, chairs and accessories','Modern frames for thermal and acoustic insulation','Building courtyard for bicycle parking','Two cleanings per month included in the rent','Linen and towels included per room'];
+  var fIDS = [1, 3, 4, 5, 6, 7, 8, 9, 10]; // id reali delle caselle nell'HTML (manca f2)
+  for (var k = 0; k < fIDS.length; k++) {
+    var h = document.getElementById('f'+fIDS[k]+'t');
+    var p = document.getElementById('f'+fIDS[k]+'d');
+    if (h) h.textContent = it ? fTIT[k] : fTEN[k];
+    if (p) p.textContent = it ? fDIT[k] : fDEN[k];
   }
   document.getElementById('footer-txt').innerHTML = it ? '<strong>Via Mazzini 20 &middot; Torino &middot; Piano 2</strong><br>Zona Piazza Bodoni &middot; Centro storico<br>Per informazioni prenota direttamente online' : '<strong>Via Mazzini 20 &middot; Turin &middot; Floor 2</strong><br>Piazza Bodoni area &middot; Historic center<br>For info book directly online';
   document.getElementById('gal-title').textContent = it ? 'Appartamento - Zone comuni' : 'Apartment - Common areas';
