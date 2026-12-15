@@ -14,8 +14,11 @@ body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:v
 nav{background:#3a4a3e;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;gap:8px}
 .brand{font-family:'Playfair Display',serif;color:#fff;font-size:22px;font-weight:600;letter-spacing:0.3px;display:flex;align-items:baseline;gap:4px}
 .brand em{color:#c8a882;font-style:italic;font-size:38px}
-.nav-link{color:rgba(255,255,255,0.65);font-size:12px;cursor:pointer;border:none;background:none;font-family:inherit}
+.nav-link{color:rgba(255,255,255,0.65);font-size:12px;cursor:pointer;border:none;background:none;font-family:inherit;white-space:nowrap}
 .nav-link:hover{color:#fff}
+.nav-right{display:flex;align-items:center;gap:16px;flex:1;justify-content:flex-end;min-width:0}
+@media(max-width:430px){nav{padding:10px 12px}.brand{font-size:19px}.brand em{font-size:30px}.nav-right{gap:10px}}
+@media(max-width:340px){.nav-link{font-size:11px}.brand{font-size:16px}.brand em{font-size:24px}.nav-right{gap:8px}#lang-btn{padding:3px 7px!important}}
 .nav-cta{background:#8b5e3c;color:#fff;border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
 .hero{background:url('piazza_bodoni.jpg') top center/cover no-repeat;padding:36px 16px 32px;text-align:center;position:relative}
 .hero-overlay{position:absolute;inset:0;background:rgba(30,45,35,0.55)}
@@ -24,7 +27,8 @@ nav{background:#3a4a3e;padding:10px 16px;display:flex;align-items:center;justify
 .hero h1{font-size:24px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:8px;letter-spacing:-0.5px}
 .hero h1 em{color:#c8a882;font-style:normal}
 .hero p{font-size:12px;color:rgba(255,255,255,0.75);max-width:520px;margin:0 auto 14px;line-height:1.5}
-.hero-stats{display:flex;justify-content:center;gap:24px;margin-top:4px}
+.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:4px}
+.hero-stats>div{text-align:center}
 .stat-num{font-size:20px;font-weight:800;color:#f5ede0}
 .stat-label{font-size:10px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px}
 .section{padding:16px 14px 12px;max-width:860px;margin:0 auto}
@@ -128,15 +132,15 @@ footer strong{color:rgba(255,255,255,0.7)}
 .lb-dots{display:flex;gap:6px}
 .lb-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.3);border:none;cursor:pointer}
 .lb-dot.on{background:#fff}
-@media(max-width:600px){.rooms,.frow,.gal-grid{grid-template-columns:1fr}.hero h1{font-size:24px}.hero-stats{gap:20px}}
+@media(max-width:600px){.rooms,.frow,.gal-grid{grid-template-columns:1fr}.hero h1{font-size:24px}.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;max-width:340px;margin:4px auto 0}}
 .section:first-of-type{padding-top:12px}
 </style>
 </head>
 <body>
 <nav>
   <div class="brand">Mazzini <em>20</em></div>
-  <div style="display:flex;align-items:center;gap:16px;flex:1;justify-content:flex-end">
-    <button class="nav-link" id="nav-app">Appartamento</button>
+  <div class="nav-right">
+    <button class="nav-link" id="nav-app">Foto appartamento</button>
     <button class="nav-link" id="nav-contatti">Contatti</button>
     <button class="nav-link" id="lang-btn" style="border:1px solid rgba(255,255,255,0.25);padding:4px 10px;border-radius:12px;font-size:11px">EN</button>
   </div>
@@ -150,7 +154,8 @@ footer strong{color:rgba(255,255,255,0.7)}
     <div class="hero-stats">
       <div><div class="stat-num">4</div><div class="stat-label" id="sl-camere">Camere</div></div>
       <div><div class="stat-num">P.2</div><div class="stat-label" id="sl-asc">Ascensore</div></div>
-      <div><div class="stat-num">da &euro;750</div><div class="stat-label" id="sl-spese">Tutto incluso</div></div>
+      <div><div class="stat-num" id="sl-prezzo">da &euro;650</div><div class="stat-label" id="sl-spese">+ spese, tutto incluso</div></div>
+      <div><div class="stat-num">2</div><div class="stat-label" id="sl-pul">Pulizie al mese incluse</div></div>
     </div>
   </div>
 </div>
@@ -173,7 +178,7 @@ footer strong{color:rgba(255,255,255,0.7)}
 <div class="section">
   <div class="sec-label" id="lbl-cam">Disponibilit&agrave; camere</div>
   <div class="sec-heading" id="h-cam">Scegli la tua camera</div>
-  <div class="sec-sub" id="sub-cam" style="margin-bottom:10px">Canone all-inclusive a partire da &euro;750/mese per contratti inferiori a 12 mesi.<br>Compila il form o contattaci al +39 331 566 8588.</div>
+  <div class="sec-sub" id="sub-cam" style="margin-bottom:10px">Canone a partire da &euro;650/mese pi&ugrave; spese, tutto incluso, per contratti inferiori a 12 mesi.<br>Compila il form o contattaci al +39 331 566 8588.</div>
   <div class="rooms" id="rooms-grid"></div>
 </div>
 <footer>
@@ -251,7 +256,7 @@ footer strong{color:rgba(255,255,255,0.7)}
       <div class="fgroup"><label>Data rilascio *</label><input type="date" id="f-doc-data"></div>
       <div class="fgroup"><label>Data validit&agrave; documento *</label><input type="date" id="f-doc-valid"></div>
     </div>
-
+    <p style="font-size:10px;color:#7a6f65;margin:-2px 0 10px">La copia del documento ti verr&agrave; richiesta in seguito.</p>
     <div class="frow">
       <div class="fgroup"><label>Email *</label><input type="email" id="f-email" placeholder="tua@email.com"></div>
       <div class="fgroup"><label>Telefono *</label><input type="tel" id="f-tel" placeholder="+39 ..."></div>
@@ -272,45 +277,6 @@ footer strong{color:rgba(255,255,255,0.7)}
     <div class="btn-row">
       <button class="btn-cancel" id="cancel-cand">Annulla</button>
       <button class="btn-submit" id="submit-cand">Invia candidatura</button>
-    </div>
-  </div>
-</div>
-<!-- VISITA -->
-<div class="overlay" id="visit-ov">
-  <div class="modal">
-    <button class="close-x" id="close-visit">&#215;</button>
-    <h3>Prenota una visita</h3>
-    <div class="modal-sub">Ti confermiamo entro 24 ore.</div>
-    <div class="frow">
-      <div class="fgroup"><label>Nome *</label><input type="text" id="v-nome" placeholder="Nome e cognome"></div>
-      <div class="fgroup"><label>Email *</label><input type="email" id="v-email" placeholder="tua@email.com"></div>
-    </div>
-    <div class="fgroup"><label>Telefono *</label><input type="tel" id="v-tel" placeholder="+39 ..."></div>
-    <div class="frow">
-      <div class="fgroup"><label>Giorno</label>
-        <select id="v-day">
-          <option value="">Nessuna preferenza</option>
-          <option>Lunedi</option><option>Martedi</option><option>Mercoledi</option>
-          <option>Giovedi</option><option>Venerdi</option><option>Sabato</option>
-        </select>
-      </div>
-      <div class="fgroup"><label>Orario</label>
-        <select id="v-time">
-          <option value="">Nessuna preferenza</option>
-          <option>Mattina (9-12)</option><option>Pomeriggio (14-17)</option><option>Sera (17-19)</option>
-        </select>
-      </div>
-    </div>
-    <div class="fgroup"><label>Camera</label>
-      <select id="v-cam">
-        <option value="Nessuna preferenza">Nessuna preferenza</option>
-        <option>Camera 1</option><option>Camera 2</option><option>Camera 3</option><option>Camera 4</option>
-      </select>
-    </div>
-    <div class="fgroup"><label>Note</label><textarea id="v-note" rows="2" placeholder="Eventuali domande..."></textarea></div>
-    <div class="btn-row">
-      <button class="btn-cancel" id="cancel-visit">Annulla</button>
-      <button class="btn-submit" id="submit-visit">Prenota visita</button>
     </div>
   </div>
 </div>
@@ -405,10 +371,6 @@ window.addEventListener('DOMContentLoaded', function() {
   document.getElementById('submit-cand').addEventListener('click', submitCand);
 
 
-  // Visita
-  document.getElementById('close-visit').addEventListener('click', function() { closeOverlay('visit-ov'); });
-  document.getElementById('cancel-visit').addEventListener('click', function() { closeOverlay('visit-ov'); });
-  document.getElementById('submit-visit').addEventListener('click', submitVisit);
 
   // Login
 
@@ -517,11 +479,6 @@ function renderRooms() {
       btn1.addEventListener('click', (function(roomId) { return function() { openCand(roomId); }; })(r.id));
       body.appendChild(btn1);
 
-      var btn2 = document.createElement('button');
-      btn2.className = 'rbtn rbtn-sec';
-      btn2.textContent = it ? 'Prenota visita' : 'Book a visit';
-      btn2.addEventListener('click', (function(roomId) { return function() { openVisit(roomId); }; })(r.id));
-      body.appendChild(btn2);
     } else {
       var btnDis = document.createElement('button');
       btnDis.className = 'rbtn rbtn-dis';
@@ -625,35 +582,6 @@ function submitCand() {
     'Ricevuto: ' + c.ts
   ].filter(function(x){return x !== '';}).join('\n');
   sendEmail('[Mazzini 20] Candidatura ' + selectedRoom.name, c.nome, c.email, c.tel, c.camera, c.din, c.dout, emailBody, c.ts);
-}
-
-// ── VISITA ────────────────────────────────────────────────────────────────
-function openVisit(id) {
-  if (id) ROOMS.forEach(function(r) { if (r.id === id) document.getElementById('v-cam').value = r.name; });
-  openOverlay('visit-ov');
-}
-
-function submitVisit() {
-  var nome = document.getElementById('v-nome').value.trim();
-  var email = document.getElementById('v-email').value.trim();
-  var tel = document.getElementById('v-tel').value.trim();
-  if (!nome || !email || !tel) { alert('Compila nome, email e telefono.'); return; }
-  var v = {
-    id: Date.now(), nome: nome, email: email, tel: tel,
-    day: document.getElementById('v-day').value || '-',
-    time: document.getElementById('v-time').value || '-',
-    camera: document.getElementById('v-cam').value,
-    note: document.getElementById('v-note').value,
-    garNome: document.getElementById('f-gar-nome').value.trim(),
-    garCf: document.getElementById('f-gar-cf').value.trim().toUpperCase(),
-    garRes: document.getElementById('f-gar-res').value.trim(),
-    status: 'pending', ts: new Date().toLocaleString('it-IT')
-  };
-  visite.push(v);
-  safeSet('m20_visite', visite);
-  closeOverlay('visit-ov');
-  showSuccess('Visita richiesta!', 'Ti contatteremo entro 24 ore per confermare data e orario.');
-  sendEmail('[Mazzini 20] Visita ' + v.camera, v.nome, v.email, v.tel, v.camera, v.data, '', 'Richiesta visita il ' + v.data + ' alle ' + v.ora + (v.note ? '\nNote: ' + v.note : '') + '\nRicevuto: ' + v.ts, v.ts);
 }
 
 // ── EMAIL ─────────────────────────────────────────────────────────────────
@@ -797,18 +725,43 @@ function updateVisit(i, status) { visite[i].status = status; safeSet('m20_visite
 function toggleAvail(id, el) { availability[id] = !availability[id]; el.classList.toggle('on'); safeSet('m20_avail', availability); renderRooms(); }
 
 // ── LIGHTBOX ──────────────────────────────────────────────────────────────
+// Verifica quali foto esistono davvero: il lightbox mostra solo quelle caricate,
+// cosi' dopo l'ultima foto si torna alla prima (niente slide grigie vuote).
+var photoOk = {};
+function probePhoto(src) {
+  return new Promise(function(resolve) {
+    if (src in photoOk) { resolve(photoOk[src]); return; }
+    var im = new Image();
+    im.onload = function() { photoOk[src] = true; resolve(true); };
+    im.onerror = function() { photoOk[src] = false; resolve(false); };
+    im.src = src;
+  });
+}
 function lbOpen(arr, idx) {
-  lbPhotos = arr; lbIdx = idx;
-  lbShow();
-  document.getElementById('lb-ov').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  var target = arr[idx];
+  Promise.all(arr.map(probePhoto)).then(function(ok) {
+    var valid = arr.filter(function(_, i) { return ok[i]; });
+    if (!valid.length) return;
+    lbPhotos = valid;
+    lbIdx = Math.max(0, valid.indexOf(target));
+    lbShow();
+    document.getElementById('lb-ov').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
 }
 function lbClose() { document.getElementById('lb-ov').classList.remove('open'); document.body.style.overflow = ''; }
 function lbStep(dir) { lbIdx = (lbIdx + dir + lbPhotos.length) % lbPhotos.length; lbShow(); }
 function lbShow() {
   var img = document.getElementById('lb-img');
-  img.src = lbPhotos[lbIdx];
-  img.onerror = function() { if (lbPhotos.length > 1) lbStep(1); else lbClose(); };
+  var cur = lbPhotos[lbIdx];
+  img.src = cur;
+  img.onerror = function() {
+    photoOk[cur] = false;
+    lbPhotos = lbPhotos.filter(function(p) { return p !== cur; });
+    if (!lbPhotos.length) { lbClose(); return; }
+    lbIdx = lbIdx % lbPhotos.length;
+    lbShow();
+  };
   var show = lbPhotos.length > 1;
   document.getElementById('lb-prev').style.display = show ? '' : 'none';
   document.getElementById('lb-next').style.display = show ? '' : 'none';
@@ -828,19 +781,21 @@ function switchLang() {
   lang = lang === 'it' ? 'en' : 'it';
   var it = lang === 'it';
   document.getElementById('lang-btn').textContent = it ? 'EN' : 'IT';
-  document.getElementById('nav-app').textContent = it ? 'Appartamento' : 'Apartment';
+  document.getElementById('nav-app').textContent = it ? 'Foto appartamento' : 'Apartment photos';
   document.querySelector('.hero-tag').textContent = 'Via Mazzini 20 · ' + (it ? 'Torino · Centro' : 'Turin · City Center');
   document.querySelector('.hero h1').innerHTML = it ? 'Camere singole ad un passo<br>da <em>Piazza Bodoni</em>' : 'Single rooms steps away<br>from <em>Piazza Bodoni</em>';
   document.querySelector('.hero p').textContent = it ? 'Appartamento completamente ristrutturato nel 2026, arredato nuovo, tutto incluso. Per studenti e lavoratori.' : 'Fully renovated apartment in 2026, brand new furniture, all-inclusive. For students and workers.';
   document.getElementById('sl-camere').textContent = it ? 'Camere' : 'Rooms';
   document.getElementById('sl-asc').textContent = it ? 'Ascensore' : 'Elevator';
-  document.getElementById('sl-spese').textContent = it ? 'Tutto incluso' : 'All inclusive';
+  document.getElementById('sl-prezzo').textContent = it ? 'da €650' : 'from €650';
+  document.getElementById('sl-spese').textContent = it ? '+ spese, tutto incluso' : '+ bills, all inclusive';
+  document.getElementById('sl-pul').textContent = it ? 'Pulizie al mese incluse' : 'Cleanings per month included';
   document.getElementById('lbl-app').textContent = it ? "L'appartamento" : 'The apartment';
   document.getElementById('h-app').textContent = it ? 'Ristrutturato, arredato nuovo, tutto incluso' : 'Renovated, brand new furniture, all-inclusive';
   document.getElementById('sub-app').textContent = it ? 'Via Mazzini 20, secondo piano con ascensore, a pochi passi da Piazza Bodoni nel cuore di Torino.' : 'Via Mazzini 20, second floor with elevator, steps from Piazza Bodoni in the heart of Turin.';
   document.getElementById('lbl-cam').textContent = it ? 'Disponibilita camere' : 'Room availability';
   document.getElementById('h-cam').textContent = it ? 'Scegli la tua camera' : 'Choose your room';
-  document.getElementById('sub-cam').textContent = it ? 'Canone all-inclusive a partire da 750/mese per contratti inferiori a 12 mesi. Compila il form o chiama il +39 331 566 8588.' : 'All-inclusive rent from 750/month for contracts under 12 months. Fill the form or call +39 331 566 8588.';
+  document.getElementById('sub-cam').textContent = it ? 'Canone a partire da €650/mese più spese, tutto incluso, per contratti inferiori a 12 mesi. Compila il form o chiama il +39 331 566 8588.' : 'Rent from €650/month plus bills, all inclusive, for contracts under 12 months. Fill the form or call +39 331 566 8588.';
   var fTIT = ['Arredi nuovi 2026','2 bagni ristrutturati','Lavatrice','Internet veloce','Cucina abitabile con balcone','Infissi doppio vetro','Posteggio bici','Chiave personale','Biancheria inclusa'];
   var fTEN = ['New furniture 2026','2 renovated bathrooms','Washing machine','Fast internet','Eat-in kitchen with balcony','Double-glazed windows','Bike parking','Personal key','Linen included'];
   var fDIT = ['Ogni camera arredata con cura e dotata di biancheria completa','Due bagni completi con box doccia, WC, bidet e lavabo','Lavatrice condivisa in cucina','Connessione internet inclusa nel canone','Cucina completa con forno, frigo, tavolo, sedie e servizio completo','Serramenti moderni per isolamento termico e acustico','Cortile interno per il parcheggio biciclette','Ogni camera ha la propria chiave per la massima privacy','Biancheria e asciugamani inclusi per ogni camera'];
