@@ -545,8 +545,6 @@ function submitCand() {
   };
   candidature.push(c);
   safeSet('m20_cand', candidature);
-  closeOverlay('cand-ov');
-  showSuccess('Candidatura inviata!', 'Abbiamo ricevuto la tua richiesta. Ti risponderemo entro 24 ore.');
   function opt(label, val) { return val ? label + val : label + '(da completare)'; }
   var emailBody = [
     '=== DATI PER CONTRATTO - ' + selectedRoom.name + ' ===',
@@ -581,13 +579,24 @@ function submitCand() {
     '',
     'Ricevuto: ' + c.ts
   ].filter(function(x){return x !== '';}).join('\n');
-  sendEmail('[Mazzini 20] Candidatura ' + selectedRoom.name, c.nome, c.email, c.tel, c.camera, c.din, c.dout, emailBody, c.ts);
+  var btn = document.getElementById('submit-cand');
+  btn.disabled = true; btn.textContent = 'Invio in corso...';
+  sendEmail('[Mazzini 20] Candidatura ' + selectedRoom.name, c.nome, c.email, c.tel, c.camera, c.din, c.dout, emailBody, c.ts)
+    .then(function() {
+      closeOverlay('cand-ov');
+      showSuccess('Candidatura inviata!', 'Abbiamo ricevuto la tua richiesta. Ti risponderemo entro 24 ore.');
+    })
+    .catch(function(err) {
+      console.error('Invio candidatura non riuscito:', err);
+      showSuccess('Invio non riuscito', 'Non siamo riusciti a inviare la candidatura. Scrivi a ' + OWNER_EMAIL + ' o chiama +39 331 566 8588. (Dettaglio: ' + errDetail(err) + ')', true);
+    })
+    .then(function() { btn.disabled = false; btn.textContent = 'Invia candidatura'; });
 }
 
 // ── EMAIL ─────────────────────────────────────────────────────────────────
 function sendEmail(subject, nome, email, tel, camera, datain, dataout, message, ts) {
-  if (typeof emailjs === 'undefined') return;
-  emailjs.send(EMAILJS_SID, EMAILJS_TID, {
+  if (typeof emailjs === 'undefined') return Promise.reject({ status: 0, text: 'servizio email non caricato (script EmailJS bloccato o connessione assente)' });
+  return emailjs.send(EMAILJS_SID, EMAILJS_TID, {
     to_email: OWNER_EMAIL,
     subject: subject,
     nome: nome,
@@ -598,11 +607,16 @@ function sendEmail(subject, nome, email, tel, camera, datain, dataout, message, 
     dataout: dataout,
     message: message,
     timestamp: ts
-  });
+  }, { publicKey: EMAILJS_PK });
+}
+function errDetail(e) {
+  if (!e) return 'errore sconosciuto';
+  return ((e.status !== undefined ? e.status + ' ' : '') + (e.text || e.message || String(e))).trim();
 }
 
 // ── SUCCESS ───────────────────────────────────────────────────────────────
-function showSuccess(title, msg) {
+function showSuccess(title, msg, isErr) {
+  document.getElementById('s-icon').textContent = isErr ? '!' : 'OK';
   document.getElementById('s-title').textContent = title;
   document.getElementById('s-msg').textContent = msg;
   document.getElementById('success-ov').classList.add('open');
